@@ -40,6 +40,7 @@
 !/tools/traits/ci/
 !/tools/traits/ci/.env.schema
 
+!/crates/site/styles.css
 !/crates/
 !/crates/*/
 !/crates/*/Cargo.toml

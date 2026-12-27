@@ -1,0 +1,16 @@
+[package]
+name = "site"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+greeting.workspace = true
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+topcoat = { version = "0.12.1", default-features = false, features = ["asset", "discover", "router", "serve", "view"] }
+
+[lints]
+workspace = true

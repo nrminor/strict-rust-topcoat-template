@@ -1,4 +1,5 @@
 [tools]
+"cargo:topcoat-cli" = "0.12.1"
 shellcheck = "0.11.0"
 shfmt = "3.15.0"
 rust = { version = "1.100.1", profile = "minimal", components = [
@@ -19,14 +20,17 @@ RUSTDOCFLAGS = "-D warnings"
 
 # Keep single commands and dependencies here. Put multi-command scripts in .mise/tasks/.
 [tasks]
+dev = "topcoat dev -p site"
+"build:site" = "topcoat asset bundle -p site"
 check = { description = "Verify the workspace, Rust reviewer and shell tasks without model credentials", depends = [
   "check:rust",
+  "build:site",
   "check:traits-rust",
   "check:shell",
 ] }
 "check:shell" = { description = "Check Bash tasks", depends = ["lint:shell", "fmt:check:shell"] }
-"review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-rust-template --profile local", interactive = true }
-"review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "varlock keychain set CLOUDFLARE_API_TOKEN --project strict-rust-template --profile local", interactive = true }
+"review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-rust-topcoat-template --profile local", interactive = true }
+"review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "varlock keychain set CLOUDFLARE_API_TOKEN --project strict-rust-topcoat-template --profile local", interactive = true }
 "review:credentials:check" = { description = "Validate Clef credentials locally without inference", run = "varlock load --path tools/traits/ --agent" }
 "traits:proxy" = { description = "Start the Clef-only Varlock session (reads Keychain)", run = "varlock proxy start --path tools/traits/.env.schema", interactive = true }
 
