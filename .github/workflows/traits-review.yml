@@ -88,7 +88,7 @@ jobs:
         run: |
           : "${CLOUDFLARE_ACCOUNT_ID:?Set the Actions variable CLOUDFLARE_ACCOUNT_ID}"
           : "${CLOUDFLARE_API_TOKEN:?Set the Actions secret CLOUDFLARE_API_TOKEN}"
-          mise exec -- varlock proxy run --new --path tools/traits/ci/.env.schema --inject vars -- bash -euc '
+          mise exec -- varlock proxy run --new --path tools/traits-rs-experimental/ci/.env.schema --inject vars -- bash -euc '
             export TRAITS_PROXY_SESSION="${__VARLOCK_PROXY_SESSION_UUID:?Missing CI proxy session}"
             exec tools/traits-rs-experimental/target/debug/traits-rs-experimental \
               --base "$BASE_SHA" --commit "$HEAD_SHA"

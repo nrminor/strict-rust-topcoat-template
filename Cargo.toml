@@ -11,7 +11,6 @@ repository = "https://github.com/nrminor/strict-rust-topcoat-template"
 publish = false
 
 [workspace.dependencies]
-greeting = { path = "crates/greeting" }
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]
